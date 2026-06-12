@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Heartwood is a cozy two-player word search game for people who are far apart."
+    />
+    <title>Heartwood | A cozy word search for two</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="vendor/peerjs.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <button class="brand" id="brand-button" type="button" aria-label="Return home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" role="img">
+              <path d="M22 36V13" />
+              <path d="M22 20c-6.8 0-11-3.7-11-9 6.5-.4 10.2 2.6 11 9Z" />
+              <path d="M22 27c7.5 0 12-3.8 12-9.6-7-.4-11.2 2.8-12 9.6Z" />
+              <path d="M14 36h16" />
+            </svg>
+          </span>
+          <span>Heartwood</span>
+        </button>
+
+        <div class="header-actions">
+          <span class="connection-pill" id="connection-pill">
+            <span class="status-dot"></span>
+            <span id="connection-label">Ready to play</span>
+          </span>
+          <button class="icon-button" id="sound-button" type="button" aria-label="Mute sound">
+            <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5 6.7 8.5H3v7h3.7L11 19V5Z" />
+              <path d="M15 9a4.2 4.2 0 0 1 0 6" />
+              <path d="M17.8 6.4a8 8 0 0 1 0 11.2" />
+            </svg>
+            <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5 6.7 8.5H3v7h3.7L11 19V5Z" />
+              <path d="m16 9 5 6" />
+              <path d="m21 9-5 6" />
+            </svg>
+          </button>
+          <button class="text-button" id="how-button" type="button">How to play</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="view home-view active" id="home-view" aria-labelledby="home-title">
+          <div class="hero-copy">
+            <p class="eyebrow">A little place to meet, wherever you are</p>
+            <h1 id="home-title">Find words.<br /><em>Feel closer.</em></h1>
+            <p class="hero-intro">
+              Race through the same cozy puzzle in real time. Find the longest words,
+              cheer each other on, and make distance feel a little smaller.
+            </p>
+          </div>
+
+          <div class="home-actions">
+            <article class="action-card create-card">
+              <div class="card-illustration field-illustration" aria-hidden="true">
+                <span class="sun"></span>
+                <span class="hill hill-back"></span>
+                <span class="hill hill-front"></span>
+                <span class="barn">
+                  <span class="barn-roof"></span>
+                  <span class="barn-door"></span>
+                </span>
+                <span class="fence fence-one"></span>
+                <span class="fence fence-two"></span>
+              </div>
+              <div class="action-card-copy">
+                <span class="card-number">01</span>
+                <h2>Make a room</h2>
+                <p>Choose a world, set the timer, and send your partner the room code.</p>
+                <button class="primary-button" id="open-create-button" type="button">
+                  Create a game
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M14 7l5 5-5 5" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="action-card join-card">
+              <div class="card-illustration town-illustration" aria-hidden="true">
+                <span class="moon"></span>
+                <span class="shop shop-left"><i></i></span>
+                <span class="shop shop-main"><i></i><b></b></span>
+                <span class="shop shop-right"><i></i></span>
+                <span class="lamp lamp-left"></span>
+                <span class="lamp lamp-right"></span>
+              </div>
+              <div class="action-card-copy">
+                <span class="card-number">02</span>
+                <h2>Join your person</h2>
+                <p>Enter their room code and meet them at the same puzzle.</p>
+                <button class="secondary-button" id="open-join-button" type="button">
+                  Join a game
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M14 7l5 5-5 5" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="home-footer">
+            <span>No account needed</span>
+            <i></i>
+            <span>Two players</span>
+            <i></i>
+            <span>Made for slow evenings</span>
+          </div>
+        </section>
+
+        <section class="view setup-view" id="setup-view" aria-labelledby="setup-title">
+          <button class="back-button" id="setup-back-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+            Back
+          </button>
+
+          <div class="setup-layout">
+            <div class="setup-heading">
+              <p class="eyebrow" id="setup-eyebrow">Set the table</p>
+              <h1 id="setup-title">Create your game</h1>
+              <p id="setup-description">Pick a cozy corner of the world for tonight's puzzle.</p>
+            </div>
+
+            <form class="setup-form" id="create-form">
+              <label class="field-label" for="host-name">What should we call you?</label>
+              <input
+                class="text-input"
+                id="host-name"
+                name="host-name"
+                type="text"
+                maxlength="18"
+                placeholder="Your name"
+                autocomplete="nickname"
+                required
+              />
+
+              <fieldset>
+                <legend>Choose a world</legend>
+                <div class="theme-grid" id="theme-grid">
+                  <label class="theme-option selected">
+                    <input type="radio" name="theme" value="farm" checked />
+                    <span class="theme-swatch farm-swatch">
+                      <svg viewBox="0 0 54 54" aria-hidden="true">
+                        <path d="M11 42h32M17 42V24l10-8 10 8v18M22 42V31h10v11" />
+                        <path d="M12 27h30M7 19c7 0 10-4 10-10 6 1 9 5 9 10" />
+                      </svg>
+                    </span>
+                    <span><strong>Meadow Farm</strong><small>Crops & animals</small></span>
+                  </label>
+                  <label class="theme-option">
+                    <input type="radio" name="theme" value="town" />
+                    <span class="theme-swatch town-swatch">
+                      <svg viewBox="0 0 54 54" aria-hidden="true">
+                        <path d="M9 43h36M14 43V22h26v21M11 22h32l-4-9H15l-4 9Z" />
+                        <path d="M20 43V32h8v11M33 28h3M18 28h3" />
+                      </svg>
+                    </span>
+                    <span><strong>Market Town</strong><small>Shops & crafting</small></span>
+                  </label>
+                  <label class="theme-option">
+                    <input type="radio" name="theme" value="wilds" />
+                    <span class="theme-swatch wilds-swatch">
+                      <svg viewBox="0 0 54 54" aria-hidden="true">
+                        <path d="M8 43h38M16 43l10-29 11 29M21 29h10M13 43l-4-9 7-4M40 43l5-8-7-5" />
+                        <path d="M35 13c4 0 7-2 8-6" />
+                      </svg>
+                    </span>
+                    <span><strong>Moonlit Wilds</strong><small>Nature & discovery</small></span>
+                  </label>
+                  <label class="theme-option">
+                    <input type="radio" name="theme" value="home" />
+                    <span class="theme-swatch home-swatch">
+                      <svg viewBox="0 0 54 54" aria-hidden="true">
+                        <path d="M9 27 27 12l18 15M14 24v20h26V24M21 44V32h12v12" />
+                        <path d="M20 24c4-5 10-5 14 0M24 28h6" />
+                      </svg>
+                    </span>
+                    <span><strong>Hearth & Home</strong><small>Decor & daily life</small></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Round length</legend>
+                <div class="duration-options">
+                  <label><input type="radio" name="duration" value="120" /><span>2 min</span></label>
+                  <label class="selected"><input type="radio" name="duration" value="150" checked /><span>2.5 min</span></label>
+                  <label><input type="radio" name="duration" value="180" /><span>3 min</span></label>
+                </div>
+              </fieldset>
+
+              <button class="primary-button wide-button" type="submit">
+                Open the room
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M14 7l5 5-5 5" />
+                </svg>
+              </button>
+            </form>
+
+            <form class="setup-form hidden" id="join-form">
+              <label class="field-label" for="guest-name">What should we call you?</label>
+              <input
+                class="text-input"
+                id="guest-name"
+                name="guest-name"
+                type="text"
+                maxlength="18"
+                placeholder="Your name"
+                autocomplete="nickname"
+                required
+              />
+
+              <label class="field-label room-label" for="room-code-input">Room code</label>
+              <input
+                class="text-input code-input"
+                id="room-code-input"
+                name="room-code"
+                type="text"
+                maxlength="6"
+                placeholder="GARDEN"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <p class="field-hint">Ask your partner for the six-letter code at the top of their room.</p>
+
+              <button class="secondary-button wide-button" type="submit">
+                Find the room
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M14 7l5 5-5 5" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <section class="view lobby-view" id="lobby-view" aria-labelledby="lobby-title">
+          <div class="lobby-card">
+            <div class="lobby-top">
+              <div>
+                <p class="eyebrow" id="lobby-kicker">Your room is ready</p>
+                <h1 id="lobby-title">Meet at the garden gate</h1>
+                <p id="lobby-subtitle">Send this code to your partner. We'll keep the gate open.</p>
+              </div>
+              <button class="quiet-button" id="leave-room-button" type="button">Leave room</button>
+            </div>
+
+            <div class="room-code-wrap">
+              <span class="room-code-label">Room code</span>
+              <button class="room-code" id="room-code-button" type="button" aria-label="Copy room code">
+                <span id="room-code-display">------</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="8" y="8" width="11" height="11" rx="2" />
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+                </svg>
+              </button>
+              <p>Tap to copy the invite link</p>
+            </div>
+
+            <div class="lobby-details">
+              <div class="players-list">
+                <p class="detail-label">Players</p>
+                <div class="player-row">
+                  <span class="player-avatar coral" id="local-avatar">Y</span>
+                  <div><strong id="local-lobby-name">You</strong><small id="local-role">Host</small></div>
+                  <span class="ready-tag">Ready</span>
+                </div>
+                <div class="player-row waiting" id="partner-row">
+                  <span class="player-avatar sage" id="partner-avatar">?</span>
+                  <div>
+                    <strong id="partner-lobby-name">Waiting for your person...</strong>
+                    <small id="partner-role">Share the room code</small>
+                  </div>
+                  <span class="waiting-dots"><i></i><i></i><i></i></span>
+                </div>
+              </div>
+
+              <div class="round-card">
+                <p class="detail-label">Tonight's round</p>
+                <div class="round-detail">
+                  <span class="round-icon" id="lobby-theme-icon"></span>
+                  <div>
+                    <strong id="lobby-theme-name">Meadow Farm</strong>
+                    <small id="lobby-theme-description">Crops, animals & country life</small>
+                  </div>
+                </div>
+                <div class="round-meta">
+                  <span><b id="lobby-duration">1:30</b> on the clock</span>
+                  <span><b>20</b> hidden words</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lobby-action">
+              <button class="primary-button wide-button" id="start-game-button" type="button" disabled>
+                Waiting for your partner
+              </button>
+              <p id="lobby-action-hint">The round can begin when both players are here.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="view game-view" id="game-view" aria-label="Word search game">
+          <div class="game-header">
+            <div>
+              <p class="eyebrow" id="game-theme-kicker">Meadow Farm</p>
+              <h1>Gather the words</h1>
+            </div>
+            <div class="timer-wrap" id="timer-wrap">
+              <span class="timer-label">Time left</span>
+              <strong id="timer-display">1:30</strong>
+              <div class="timer-track"><span id="timer-bar"></span></div>
+            </div>
+            <button class="quiet-button" id="game-leave-button" type="button">Leave game</button>
+          </div>
+
+          <div class="game-layout">
+            <aside class="score-panel">
+              <div class="score-card local-score-card">
+                <div class="score-player">
+                  <span class="player-avatar coral" id="game-local-avatar">Y</span>
+                  <div><small>You</small><strong id="game-local-name">Player</strong></div>
+                </div>
+                <span class="live-label"><i></i> Live</span>
+                <strong class="score-number" id="local-score">0</strong>
+                <span class="score-caption">points</span>
+                <div class="word-count-line">
+                  <span>Words found</span>
+                  <strong id="local-found-count">0 / 20</strong>
+                </div>
+              </div>
+
+              <div class="score-card partner-score-card">
+                <div class="score-player">
+                  <span class="player-avatar sage" id="game-partner-avatar">P</span>
+                  <div><small>Your person</small><strong id="game-partner-name">Partner</strong></div>
+                </div>
+                <strong class="score-number" id="partner-score">0</strong>
+                <span class="score-caption">points</span>
+                <div class="word-count-line">
+                  <span>Words found</span>
+                  <strong id="partner-found-count">0 / 20</strong>
+                </div>
+              </div>
+
+              <div class="scoring-note">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m12 3 2.2 5.5L20 9l-4.4 3.7L17 18l-5-3-5 3 1.4-5.3L4 9l5.8-.5L12 3Z" />
+                </svg>
+                <p><strong>Longer is lovelier.</strong> Big words earn bigger points.</p>
+              </div>
+            </aside>
+
+            <div class="board-column">
+              <div class="countdown-overlay hidden" id="countdown-overlay">
+                <span>Ready?</span>
+                <strong id="countdown-number">3</strong>
+              </div>
+              <div class="word-board" id="word-board" role="grid" aria-label="Word search board"></div>
+              <p class="board-hint">
+                <span class="drag-icon" aria-hidden="true"></span>
+                Drag across letters in any straight line
+              </p>
+            </div>
+
+            <aside class="found-panel">
+              <div class="found-header">
+                <div>
+                  <p class="detail-label">Tonight's puzzle</p>
+                  <h2>Words to find</h2>
+                </div>
+                <span id="basket-count">0 / 20</span>
+              </div>
+              <div class="found-list" id="found-list" aria-label="Words to find"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view results-view" id="results-view" aria-labelledby="results-title">
+          <div class="results-card">
+            <div class="results-heading">
+              <p class="eyebrow">The sun has set on this round</p>
+              <h1 id="results-title">A lovely little harvest</h1>
+              <p id="results-message">Look what you found together.</p>
+            </div>
+
+            <div class="result-scoreboard">
+              <article class="result-player" id="local-result-card">
+                <span class="result-crown" aria-hidden="true">
+                  <svg viewBox="0 0 32 24"><path d="m3 5 7 7 6-9 6 9 7-7-3 16H6L3 5Z" /></svg>
+                </span>
+                <span class="player-avatar coral" id="result-local-avatar">Y</span>
+                <small>You</small>
+                <strong id="result-local-name">Player</strong>
+                <b id="result-local-score">0</b>
+                <span id="result-local-words">0 words</span>
+              </article>
+              <div class="result-vs">and</div>
+              <article class="result-player" id="partner-result-card">
+                <span class="result-crown" aria-hidden="true">
+                  <svg viewBox="0 0 32 24"><path d="m3 5 7 7 6-9 6 9 7-7-3 16H6L3 5Z" /></svg>
+                </span>
+                <span class="player-avatar sage" id="result-partner-avatar">P</span>
+                <small>Your person</small>
+                <strong id="result-partner-name">Partner</strong>
+                <b id="result-partner-score">0</b>
+                <span id="result-partner-words">0 words</span>
+              </article>
+            </div>
+
+            <div class="together-stat">
+              <span id="together-total">0</span>
+              <p>words gathered between you</p>
+            </div>
+
+            <div class="results-actions">
+              <button class="primary-button" id="rematch-button" type="button">Play another round</button>
+              <button class="quiet-button" id="results-home-button" type="button">Back to home</button>
+            </div>
+            <p class="results-hint" id="results-hint"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="how-dialog" id="how-dialog">
+      <button class="dialog-close" id="close-how-button" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+      <p class="eyebrow">How to play</p>
+      <h2>A tiny race for two</h2>
+      <ol>
+        <li><span>1</span><p><strong>Meet in one room.</strong> One person creates it and shares the six-letter code.</p></li>
+        <li><span>2</span><p><strong>Search the same board.</strong> Drag through letters in a straight line, in any direction.</p></li>
+        <li><span>3</span><p><strong>Gather what you can.</strong> Every answer comes from the chosen cozy world. Longer words score more.</p></li>
+        <li><span>4</span><p><strong>Race the sunset.</strong> Watch each other's score grow live until time runs out.</p></li>
+      </ol>
+      <button class="primary-button wide-button" id="got-it-button" type="button">Got it</button>
+    </dialog>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "heartwood-word-search",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A cozy real-time word search game for two people.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check app.js && node --check server.js"
+  }
+}
